@@ -18,7 +18,7 @@
 <?php require __DIR__ . '/includes/header.php'; ?>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero" data-cta-anchor>
       <div class="hero-copy">
         <span class="hero-badge">Trusted By More Than 25000+ Businesses</span>
         <h1>
@@ -49,6 +49,9 @@
       </div>
 
       <div class="laptop-stage">
+        <div class="hero-man">
+          <img src="assets/images/hero/businessman.png" width="736" height="1104" alt="" loading="lazy" decoding="async">
+        </div>
         <div class="laptop">
           <div class="screen">
             <div class="mb-dash-wrap">
@@ -125,7 +128,7 @@
             </div>
           </div>
         </div>
-      </div>
+        </div>
           </div>
           <div class="keyboard"></div>
         </div>

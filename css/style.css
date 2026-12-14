@@ -1215,3 +1215,39 @@ main::before { content: ""; position: absolute; inset: 0 0 auto 0; height: min(1
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: vt-in .4s ease-out both; }
 @keyframes vt-in { from { opacity: 0; } }
+
+
+/* ===== Hero: businessman behind the laptop (PHONES ONLY, up to 720px) =====
+   Desktop and tablet keep the original laptop layout; the man is hidden there for now. */
+.hero-man { display: none; }
+
+@media (max-width: 720px) {
+  .laptop-stage {
+    --ls: .62;                              /* laptop scale (same as the old phone breakpoints) */
+    height: calc(650px * var(--ls));        /* taller stage so his head, shoulders and hand show above the laptop */
+    margin-top: calc(-79px * var(--ls));    /* pulls the stage up under the Book a demo button (about -54px at .56) */
+    align-items: flex-end;                  /* laptop sits at the bottom */
+  }
+  .laptop {
+    transform: scale(var(--ls));
+    transform-origin: 50% 100%;             /* scale from the bottom so it stays on the floor */
+  }
+  .hero-man {
+    display: block;
+    position: absolute;
+    left: calc(50% - 329px * var(--ls));    /* measured from the laptop's centre, so he stays beside it on any phone width (about 15px at .56) */
+    bottom: 0;
+    z-index: 0;                             /* .laptop is z-index 1, so the laptop covers his lower body */
+    height: calc(640px * var(--ls));
+    aspect-ratio: 736 / 1104;
+    pointer-events: none;
+  }
+  .hero-man img { display: block; width: 100%; height: 100%; object-fit: contain; }
+}
+@media (max-width: 460px) { .laptop-stage { --ls: .56; } }
+@media (max-width: 359px) { .laptop-stage { --ls: .48; } }
+
+/* ===== Mobile hero: no button row. The header "Book a demo" shows once the hero has scrolled away (hero is the anchor) ===== */
+@media (max-width: 720px) {
+  .hero .actions { display: none; }
+}
