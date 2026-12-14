@@ -1,0 +1,223 @@
+/* ==========================================================
+   Riya, the Xetel assistant. Loads after style.css and reuses
+   its tokens. Everything is prefixed .rya- so nothing leaks.
+   Layers: launcher 95 (under the mobile nav), chat 950
+   (over header and nav, under the demo and support modals at 1000).
+   ========================================================== */
+
+.rya { --rya-bottom: 20px; }
+
+/* ---------- Avatar (shared) ---------- */
+.rya-av { position: relative; display: block; flex: none; width: 48px; height: 48px; border-radius: 50%; background: #DFF2EC; }
+.rya-av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+.rya-av--lg { width: 46px; height: 46px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .55); }
+.rya-dot { display: none; position: absolute; right: 1px; bottom: 2px; width: 12px; height: 12px; border-radius: 50%; background: #2bb673; border: 2px solid #fff; }
+
+/* red "1" that arrives with the greeting, and a gentle grow-and-shrink to draw the eye */
+.rya-badge { position: absolute; top: -3px; right: -3px; display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border: 2px solid #fff; border-radius: 999px; background: linear-gradient(135deg, var(--teal-700), var(--teal-500)); font-size: .72rem; font-weight: 700; font-style: normal; line-height: 1; color: #fff; animation: rya-badge-in .35s var(--ease) both; }
+.rya-badge[hidden] { display: none; }
+@keyframes rya-badge-in { from { transform: scale(0); } to { transform: scale(1); } }
+.rya-badge.is-leaving { animation: rya-badge-out .25s ease-out both; }
+@keyframes rya-badge-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.4); } }
+/* gentle grow-and-shrink, repeated every few seconds until the message is opened (see riya.js) */
+.rya-launch.is-bounce { animation: rya-grow .8s ease-in-out 1; }
+@keyframes rya-grow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+
+/* ---------- Launcher ---------- */
+.rya-launch {
+  position: fixed;
+  right: 20px;
+  bottom: var(--rya-bottom);
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 20px 5px 5px;
+  border: 1px solid var(--border-glass);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 6px 14px rgba(0, 57, 64, .10), 0 18px 40px rgba(0, 57, 64, .18);
+  cursor: pointer;
+  transition: transform .3s var(--ease), box-shadow .3s ease, opacity .25s ease, visibility 0s;
+}
+.rya-launch-txt { font-size: .97rem; font-weight: 600; line-height: 1; letter-spacing: -.01em; color: var(--ink-900); }
+.rya-launch:focus-visible { outline: 2px solid var(--teal-600); outline-offset: 3px; }
+@media (hover: hover) { .rya-launch:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 10px 20px rgba(0, 57, 64, .12), 0 24px 48px rgba(0, 57, 64, .22); } }
+.rya.is-open .rya-launch { opacity: 0; visibility: hidden; transform: scale(.9); transition: transform .25s ease, opacity .2s ease, visibility 0s linear .25s; }
+
+/* ---------- Greeting bubble above the launcher (once per visit) ---------- */
+.rya-nudge {
+  position: fixed;
+  right: 20px;
+  bottom: calc(var(--rya-bottom) + 66px);
+  z-index: 95;
+  display: flex;
+  align-items: stretch;
+  max-width: min(280px, calc(100vw - 40px));
+  border: 1px solid var(--border-glass);
+  border-radius: 16px 16px 6px 16px;
+  background: linear-gradient(135deg, var(--teal-700), var(--teal-500));
+  box-shadow: 0 10px 30px -8px rgba(0, 57, 64, .24);
+  animation: rya-pop .4s var(--ease) both;
+}
+.rya-nudge[hidden] { display: none; }
+.rya-nudge-btn { padding: 9px 14px; border: 0; background: none; text-align: left; font-size: .86rem; font-weight: 500; line-height: 1.35; color: var(--white); cursor: pointer; }
+.rya-nudge-btn:focus-visible { outline: 2px solid var(--teal-600); outline-offset: -2px; border-radius: 14px; }
+.rya.is-open .rya-nudge { display: none; }
+@keyframes rya-pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+/* ease-out when the greeting goes away by itself: fades and sinks back toward the avatar */
+.rya-nudge.is-leaving { pointer-events: none; animation: rya-pop-out .4s ease-out both; }
+@keyframes rya-pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(8px) scale(.96); } }
+
+/* ---------- Chat window (clean assistant style: white header, welcome screen, pill input) ---------- */
+.rya-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  width: 392px;
+  height: min(680px, calc(100dvh - 40px));
+  border: 1px solid rgba(11, 32, 39, .10);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 30px 70px -20px rgba(11, 32, 39, .35), 0 8px 24px rgba(11, 32, 39, .10);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px) scale(.97);
+  transform-origin: bottom right;
+  transition: opacity .25s ease, transform .4s var(--ease), visibility 0s linear .4s;
+}
+.rya.is-open .rya-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+/* header: avatar with green dot, name, pencil (new chat) and close */
+.rya-head { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; border-bottom: 1px solid #eef0f2; background: #fff; color: var(--ink-900); }
+.rya-head .rya-av--lg { width: 40px; height: 40px; box-shadow: none; }
+.rya-head .rya-dot { display: block; right: -1px; bottom: -1px; width: 11px; height: 11px; }
+.rya-who { flex: 1; min-width: 0; }
+/* on the welcome screen the big photo says who she is, so the small name and photo stay hidden until the chat starts */
+.rya-head .rya-av, .rya-who { transition: opacity .3s ease; }
+.rya.is-welcome .rya-head .rya-av, .rya.is-welcome .rya-who { opacity: 0; visibility: hidden; transition: none; }
+.rya-head { transition: border-color .3s ease; }
+.rya.is-welcome .rya-head { border-bottom-color: transparent; }
+.rya-who h2 { font-family: var(--font); font-size: 1rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--ink-900); }
+.rya-ibtn { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: #6b7280; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.rya-ibtn svg { width: 18px; height: 18px; }
+.rya-ibtn:hover { background: #f1f3f5; color: var(--ink-900); }
+.rya-ibtn:focus-visible { outline: 2px solid var(--teal-600); outline-offset: 1px; }
+
+/* ---------- Conversation ---------- */
+.rya-log { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 8px; overflow-y: auto; overscroll-behavior: contain; background: #fff; scrollbar-width: thin; }
+.rya-msg { max-width: 84%; padding: 11px 16px; font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; animation: rya-pop .28s var(--ease) both; }
+.rya-msg--b { align-self: flex-start; border-radius: 20px 20px 20px 6px; background: #f3f4f6; color: var(--ink-900); }
+.rya-msg--b .rya-link { color: var(--teal-700); text-decoration: underline; overflow-wrap: anywhere; }
+.rya-msg--b .rya-link:hover { text-decoration: underline; }
+.rya-msg--u { align-self: flex-end; border-radius: 20px 20px 6px 20px; background: var(--teal-700); color: #fff; }
+.rya-sep { display: flex; align-items: center; gap: 12px; margin: 10px 0 4px; font-size: .8rem; color: #9ca3af; }
+.rya-sep::before, .rya-sep::after { content: ""; flex: 1; height: 1px; background: #eceef0; }
+
+.rya-typing { align-self: flex-start; display: inline-flex; gap: 5px; padding: 15px 16px; border-radius: 20px 20px 20px 6px; background: #f3f4f6; }
+.rya-typing i { width: 6px; height: 6px; border-radius: 50%; background: #9aa3ab; opacity: .35; animation: rya-blink 1s ease-in-out infinite; }
+.rya-typing i:nth-child(2) { animation-delay: .15s; }
+.rya-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes rya-blink { 0%, 80%, 100% { opacity: .3; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
+
+/* welcome screen: shown until the visitor picks something or types */
+.rya-welcome { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; padding-bottom: 8px; animation: rya-pop .35s var(--ease) both; }
+.rya-w-hero { display: flex; flex-direction: column; align-items: center; padding: 0 8px; text-align: center; }
+.rya-w-av { display: block; width: 92px; height: 92px; margin-bottom: 18px; border-radius: 50%; background: #DFF2EC; }
+.rya-w-av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+.rya-w-hi { font-size: .98rem; line-height: 1.3; color: #6b7280; }
+.rya-w-title { max-width: 270px; margin-top: 4px; font-family: var(--font); font-size: 1.65rem; font-weight: 500; line-height: 1.18; letter-spacing: -.025em; color: var(--ink-900); }
+
+/* opening options: lines with an icon, a thin divider and an arrow */
+.rya-rows { display: flex; flex-direction: column; margin-top: 26px; padding: 0 22px; }
+.rya-row { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; padding: 11px 2px; border: 0; background: none; font: inherit; font-size: .97rem; font-weight: 500; line-height: 1.3; text-align: left; text-decoration: none; color: var(--ink-900); cursor: pointer; }
+.rya-row + .rya-row::before { content: ""; position: absolute; top: 0; left: 52px; right: 0; height: 1px; background: #eceef0; }
+.rya-row--p .rya-row-t { font-weight: 600; }
+.rya-row-t { flex: 1; min-width: 0; }
+.rya-ic { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--teal-100); color: var(--teal-700); }
+.rya-ic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.rya-arrow { flex: none; width: 17px; height: 17px; fill: none; stroke: #b3b9c0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease, stroke .2s ease; }
+.rya-row:focus-visible { outline: 2px solid var(--teal-600); outline-offset: 2px; border-radius: 10px; }
+@media (hover: hover) {
+  .rya-row:hover .rya-row-t { color: var(--teal-700); }
+  .rya-row:hover .rya-arrow { transform: translateX(3px); stroke: var(--teal-700); }
+}
+
+/* answers to tap, once the chat has started */
+.rya-opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 4px; animation: rya-pop .3s var(--ease) both; }
+.rya-opt {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 15px;
+  border: 1px solid #e3e6ea;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  color: var(--ink-900);
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.rya-opt--p { border-color: transparent; background: var(--teal-700); color: #fff; font-weight: 600; }
+.rya-opt:focus-visible { outline: 2px solid var(--teal-600); outline-offset: 2px; }
+@media (hover: hover) {
+  .rya-opt:hover { background: #f3f4f6; border-color: #d5d9de; }
+  .rya-opt--p:hover { background: var(--teal-800); border-color: transparent; }
+}
+
+/* mobile number: Riya asks, the visitor types it into one pill with a round send button */
+.rya-ask { align-self: stretch; animation: rya-pop .3s var(--ease) both; }
+.rya-ask-row { display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 16px; border: 1px solid #e3e6ea; border-radius: 16px; background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }
+.rya-ask-row:focus-within { border-color: var(--teal-600); box-shadow: 0 0 0 3px rgba(10, 138, 148, .12); }
+.rya-ask-row.invalid { border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192, 57, 43, .1); }
+.rya-ask-row input { flex: 1 1 0; width: 0; min-width: 0; padding: 9px 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 1rem; letter-spacing: .02em; color: var(--ink-900); }
+.rya-ask-row input::placeholder { color: #9ca3af; letter-spacing: 0; }
+.rya-ask-send { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #eef0f2; color: #9ca3af; cursor: pointer; transition: background .2s ease, color .2s ease, opacity .2s ease; }
+.rya-ask-send svg { width: 17px; height: 17px; }
+.rya-ask-row:has(input:not(:placeholder-shown)) .rya-ask-send { background: var(--teal-700); color: #fff; }
+.rya-ask-send:disabled { opacity: .6; cursor: default; }
+.rya-ask-send:focus-visible { outline: 2px solid var(--teal-800); outline-offset: 2px; }
+.rya-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.rya-err { min-height: 1.2em; margin: 6px 0 0 6px; font-size: .84rem; line-height: 1.3; color: #c0392b; }
+
+/* ---------- Typing box: one rounded pill with a round send button inside ---------- */
+.rya-form { display: flex; align-items: center; gap: 8px; margin: 8px 14px 6px; padding: 5px 5px 5px 18px; border: 1px solid #e3e6ea; border-radius: 18px; background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }
+.rya-form:focus-within { border-color: var(--teal-600); box-shadow: 0 0 0 3px rgba(10, 138, 148, .12); }
+.rya-form input { flex: 1; min-width: 0; padding: 9px 0; border: 0; background: transparent; font: inherit; font-size: 1rem; color: var(--ink-900); outline: 0; }
+.rya-form input::placeholder { color: #9ca3af; }
+.rya-send { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #eef0f2; color: #9ca3af; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.rya-send svg { width: 18px; height: 18px; }
+.rya-form:has(input:not(:placeholder-shown)) .rya-send { background: var(--teal-700); color: #fff; }   /* turns teal once there is text */
+.rya-send:focus-visible { outline: 2px solid var(--teal-800); outline-offset: 2px; }
+.rya-foot { padding: 2px 16px 12px; background: #fff; font-size: .76rem; line-height: 1.4; color: #9ca3af; text-align: center; }
+.rya-foot a { white-space: nowrap; font-weight: 600; color: var(--teal-700); text-decoration: underline; text-decoration-color: rgba(0, 109, 119, .3); text-underline-offset: 3px; }
+
+/* ---------- Phones: round avatar above the bottom nav, chat fills the screen ---------- */
+@media (max-width: 720px) {
+  .rya { --rya-bottom: 92px; }
+  .rya-launch { right: 16px; padding: 0; gap: 0; border: 2px solid #fff; background: #fff; box-shadow: 0 6px 16px rgba(0, 57, 64, .22), 0 14px 30px rgba(0, 57, 64, .16); }
+  .rya-launch-txt { display: none; }
+  .rya-av { width: 52px; height: 52px; }
+  .rya-nudge { right: 16px; bottom: calc(var(--rya-bottom) + 66px); }
+  .rya-panel { inset: 10px 10px 10px 10px; width: auto; height: auto; border-radius: 24px; transform-origin: bottom center; }
+  .rya-form input { font-size: 16px; }   /* keeps iPhone Safari from zooming in on focus */
+  .rya-msg { max-width: 90%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rya-nudge, .rya-nudge.is-leaving, .rya-welcome, .rya-msg, .rya-opts, .rya-ask, .rya-badge, .rya-badge.is-leaving, .rya-launch.is-bounce { animation: none; }
+  .rya-typing i { animation: none; opacity: .7; }
+  .rya-launch, .rya-panel, .rya-head, .rya-head .rya-av, .rya-who { transition: none; }
+}
+
+/* restoring an earlier conversation on a new page: no entrance animation */
+.rya-log.is-quiet .rya-welcome, .rya-log.is-quiet .rya-msg, .rya-log.is-quiet .rya-opts, .rya-log.is-quiet .rya-ask { animation: none; }

@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Sora:wght@600;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/riya.css">
   <?php require __DIR__ . "/includes/transitions.php"; ?>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an internet connection to use Xetel?", "acceptedAnswer": {"@type": "Answer", "text": "No. The desktop software works offline, so billing never stops when your connection does. Connect whenever you like to sync with the mobile app and cloud backup."}}, {"@type": "Question", "name": "Is Xetel ready for GST?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It handles GST invoicing, e-way bills, GST ledgers and ITC records, and reconciles GSTR-1, 2A, 2B and 3B in one click. It is also ready for GST 2.0."}}, {"@type": "Question", "name": "Can I use it on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Xetel app syncs instantly with your desktop software. Create bills, check stock and view reports from anywhere."}}, {"@type": "Question", "name": "Is my data safe?", "acceptedAnswer": {"@type": "Answer", "text": "Your data is backed up to the cloud automatically and can be restored any time, from any device. Access is controlled with user and role permissions."}}, {"@type": "Question", "name": "Does it work for my type of business?", "acceptedAnswer": {"@type": "Answer", "text": "Xetel is built for more than 35 industries, including accounting, pharmacy, school, hotel, restaurant and transport. If yours isn't listed, talk to us and we'll tell you honestly whether it fits."}}, {"@type": "Question", "name": "Can I manage more than one branch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Multi-branch management lets you run every location from one software, with stock and reports in one place."}}, {"@type": "Question", "name": "How do I get started?", "acceptedAnswer": {"@type": "Answer", "text": "Book a demo and we'll show you the software for your industry. After that, setup takes three steps: pick your software, add your business details, and start billing."}}]}</script>
 </head>
@@ -140,6 +141,37 @@
       <div class="trust-stats">
         <div class="trust-avatars" aria-hidden="true"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="" width="46" height="46" loading="lazy" decoding="async"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="" width="46" height="46" loading="lazy" decoding="async"><img src="https://randomuser.me/api/portraits/men/75.jpg" alt="" width="46" height="46" loading="lazy" decoding="async"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="" width="46" height="46" loading="lazy" decoding="async"><img src="https://randomuser.me/api/portraits/men/33.jpg" alt="" width="46" height="46" loading="lazy" decoding="async"></div>
         <div class="trust-stat"><span>Trusted by</span><strong data-count="25000" data-suffix="+ Customers">25,000+ Customers</strong></div>
+      </div>
+    </section>
+
+    <section class="awards" aria-label="Xetel recognition">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bd-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol></svg>
+      <div class="awards-row">
+        <div class="badge">
+          <img src="assets/images/badges/laurel-gold.svg" alt="" width="1280" height="1095" loading="lazy" decoding="async">
+          <div class="badge-body">
+            <strong class="b-title">Excellence<br>in GST</strong>
+            <span class="b-sub">Compliance Software</span>
+          </div>
+        </div>
+
+        <div class="badge badge--main">
+          <img src="assets/images/badges/laurel-gold.svg" alt="" width="1280" height="1095" loading="lazy" decoding="async">
+          <div class="badge-body">
+            <span class="b-stars" aria-hidden="true"><svg><use href="#bd-star"/></svg><svg><use href="#bd-star"/></svg><svg><use href="#bd-star"/></svg><svg><use href="#bd-star"/></svg><svg><use href="#bd-star"/></svg></span>
+            <strong class="b-big">5.0</strong>
+            <span class="b-sub">Google Rating</span>
+          </div>
+        </div>
+
+        <div class="badge">
+          <img src="assets/images/badges/laurel-gold.svg" alt="" width="1280" height="1095" loading="lazy" decoding="async">
+          <div class="badge-body">
+            <strong class="b-big b-big--sm">20+</strong>
+            <span class="b-title b-title--sm">Years of Trust</span>
+            <span class="b-sub">Since 2004</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -406,8 +438,10 @@ require __DIR__ . '/includes/footer.php';
 require __DIR__ . '/includes/lead-modal.php';
 require __DIR__ . '/includes/support-modal.php';
 require __DIR__ . '/includes/bottom-nav.php';
+require __DIR__ . '/includes/riya.php';
 ?>
 
   <script src="js/main.js"></script>
+  <script src="js/riya.js"></script>
 </body>
 </html>

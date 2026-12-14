@@ -75,6 +75,7 @@ $first       = array_key_first($softwares);
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Sora:wght@600;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/riya.css">
   <?php require __DIR__ . "/includes/transitions.php"; ?>
   <link rel="stylesheet" href="css/pricing.css">
 </head>
@@ -146,9 +147,11 @@ require __DIR__ . '/includes/footer.php';
 require __DIR__ . '/includes/lead-modal.php';
 require __DIR__ . '/includes/support-modal.php';
 require __DIR__ . '/includes/bottom-nav.php';
+require __DIR__ . '/includes/riya.php';
 ?>
 
   <script src="js/main.js"></script>
+  <script src="js/riya.js"></script>
   <script src="js/pricing.js"></script>
 </body>
 </html>
