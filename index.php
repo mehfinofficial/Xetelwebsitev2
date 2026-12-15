@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Sora:wght@600;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bills.css">
   <link rel="stylesheet" href="css/riya.css">
   <?php require __DIR__ . "/includes/transitions.php"; ?>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an internet connection to use Xetel?", "acceptedAnswer": {"@type": "Answer", "text": "No. The desktop software works offline, so billing never stops when your connection does. Connect whenever you like to sync with the mobile app and cloud backup."}}, {"@type": "Question", "name": "Is Xetel ready for GST?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It handles GST invoicing, e-way bills, GST ledgers and ITC records, and reconciles GSTR-1, 2A, 2B and 3B in one click. It is also ready for GST 2.0."}}, {"@type": "Question", "name": "Can I use it on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Xetel app syncs instantly with your desktop software. Create bills, check stock and view reports from anywhere."}}, {"@type": "Question", "name": "Is my data safe?", "acceptedAnswer": {"@type": "Answer", "text": "Your data is backed up to the cloud automatically and can be restored any time, from any device. Access is controlled with user and role permissions."}}, {"@type": "Question", "name": "Does it work for my type of business?", "acceptedAnswer": {"@type": "Answer", "text": "Xetel is built for more than 35 industries, including accounting, pharmacy, school, hotel, restaurant and transport. If yours isn't listed, talk to us and we'll tell you honestly whether it fits."}}, {"@type": "Question", "name": "Can I manage more than one branch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Multi-branch management lets you run every location from one software, with stock and reports in one place."}}, {"@type": "Question", "name": "How do I get started?", "acceptedAnswer": {"@type": "Answer", "text": "Book a demo and we'll show you the software for your industry. After that, setup takes three steps: pick your software, add your business details, and start billing."}}]}</script>
@@ -267,58 +268,7 @@
       </div>
     </section>
 
-    <section class="bills" id="bills" aria-labelledby="billsTitle">
-      <div class="feat-head">
-        <h2 id="billsTitle">Professional bills, <em>for every kind of business.</em></h2>
-      </div>
-      <div class="bills-panel">
-        <div class="bills-stage">
-          <figure class="bill-fig">
-            <div class="sheet" aria-hidden="true">
-              <div class="sh-top">
-                <div class="sh-brand"><span class="sh-logo">A</span><div><b>Acme Traders</b><small>12 Market Road, Pune 411001<br>GSTIN 27AAAAA0000A1Z5</small></div></div>
-                <div class="sh-meta"><span class="sh-title">TAX INVOICE</span><small>Invoice # INV-1042<br>Date 12 Oct 2026</small></div>
-              </div>
-              <div class="sh-to"><small>Bill to</small><b>Rohan Sharma</b><small>Indira Nagar, Bengaluru 560038</small></div>
-              <table class="sh-table">
-                <thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
-                <tbody>
-                  <tr><td>Cotton Shirt</td><td>2</td><td>799.00</td><td>1,598.00</td></tr>
-                  <tr><td>Denim Jeans</td><td>1</td><td>1,499.00</td><td>1,499.00</td></tr>
-                  <tr><td>Leather Belt</td><td>1</td><td>499.00</td><td>499.00</td></tr>
-                  <tr><td>Canvas Shoes</td><td>1</td><td>1,299.00</td><td>1,299.00</td></tr>
-                </tbody>
-              </table>
-              <div class="sh-sum"><span>Subtotal</span><span>4,895.00</span><span>GST 5%</span><span>244.75</span><b>Total</b><b>₹5,139.75</b></div>
-              <div class="sh-foot">
-                <div class="sh-pay"><svg class="qr" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-qr"/></svg><small>Pay using UPI</small></div>
-                <div class="sh-sign"><i></i><small>Authorized Signatory</small></div>
-              </div>
-            </div>
-            <figcaption>A4 invoice</figcaption>
-          </figure>
-          <figure class="bill-fig">
-            <div class="receipt" aria-hidden="true">
-              <b class="rc-name">ACME TRADERS</b>
-              <small class="rc-c">12 Market Road, Pune<br>Ph 98765 43210</small>
-              <hr>
-              <div class="rc-row"><span>Bill #1042</span><span>12/10/26</span></div>
-              <hr>
-              <div class="rc-row"><span>Cotton Shirt x2</span><span>1,598</span></div>
-              <div class="rc-row"><span>Denim Jeans</span><span>1,499</span></div>
-              <div class="rc-row"><span>Leather Belt</span><span>499</span></div>
-              <div class="rc-row"><span>Canvas Shoes</span><span>1,299</span></div>
-              <hr>
-              <div class="rc-row rc-tot"><span>TOTAL</span><span>₹5,139.75</span></div>
-              <small class="rc-c">Paid via UPI</small>
-              <svg class="qr" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-qr"/></svg>
-              <small class="rc-c">Thank you, visit again!</small>
-            </div>
-            <figcaption>Thermal receipt</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+<?php require __DIR__ . '/includes/bills.php'; ?>
 
     <section class="app" id="app" aria-labelledby="appTitle">
       <div class="app-inner">
@@ -328,7 +278,7 @@
         </div>
         <div class="app-body">
           <div class="app-phone">
-            <video class="phone-video" src="assets/videos/xetel-app.mp4" poster="assets/videos/xetel-app-poster.jpg" width="1080" height="1920" muted playsinline preload="auto" disablepictureinpicture aria-label="Xetel mobile app home screen with sales, purchase and reports shortcuts" role="img"></video>
+            <img class="app-shot" src="assets/images/app/mobileapp.png" width="4500" height="3410" alt="Xetel mobile app screens: home with sales, purchase and reports shortcuts, customer ledger, and scanned bills" loading="lazy" decoding="async"><p class="app-os">Available on<b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg>Android</b><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>iOS</b></p>
           </div>
           <ul class="app-feats">
             <li><span class="app-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></svg></span><div><b>Real-time sync</b><small>Every entry syncs instantly with your desktop software.</small></div></li>
@@ -361,38 +311,39 @@
       <div class="feat-head">
         <h2 id="testiTitle">What our clients <em>have to say.</em></h2>
       </div>
-      <div class="t-grid">
-        <!-- REPLACE: sample testimonial, use a real customer's quote, name and permission -->
+      <div class="t-track" tabindex="0" aria-label="Customer testimonials, swipe to see more">
+        <!-- REPLACE: sample testimonial and placeholder photo. Use a real customer's quote, name, photo and written permission -->
         <figure class="t-card">
-          <blockquote>Bills go straight from my phone to the books. No more chasing my accountant at month end.</blockquote>
-          <figcaption><span class="t-avatar" aria-hidden="true">RV</span><span><b>Rakesh Verma</b><small>Verma Medical Hall, Jammu</small></span></figcaption>
+          <blockquote>Xetel has streamlined our billing and bookkeeping. Entries made on the mobile app reflect in our books immediately, which has removed our dependence on month-end follow-ups.</blockquote>
+          <figcaption><span class="t-avatar" aria-hidden="true"><img src="https://randomuser.me/api/portraits/men/41.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">RV</span><span class="t-who"><b>Rakesh Verma</b><small>Proprietor</small><small>Verma Medical Hall, Jammu</small></span></figcaption>
         </figure>
-        <!-- REPLACE: sample testimonial, use a real customer's quote, name and permission -->
+        <!-- REPLACE: sample testimonial and placeholder photo. Use a real customer's quote, name, photo and written permission -->
         <figure class="t-card">
-          <blockquote>GSTR-2B matching went from two days to a couple of hours.</blockquote>
-          <figcaption><span class="t-avatar" aria-hidden="true">PN</span><span><b>Priya Nair</b><small>Nair &amp; Associates, Kochi</small></span></figcaption>
+          <blockquote>Reconciling GSTR-2B used to take us two working days. With Xetel, the same exercise is completed within a few hours.</blockquote>
+          <figcaption><span class="t-avatar" aria-hidden="true"><img src="https://randomuser.me/api/portraits/women/65.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">PN</span><span class="t-who"><b>Priya Nair</b><small>Chartered Accountant</small><small>Nair &amp; Associates, Kochi</small></span></figcaption>
         </figure>
-        <!-- REPLACE: sample testimonial, use a real customer's quote, name and permission -->
+        <!-- REPLACE: sample testimonial and placeholder photo. Use a real customer's quote, name, photo and written permission -->
         <figure class="t-card">
-          <blockquote>The e-way bill comes with the invoice. Our trucks don't wait anymore.</blockquote>
-          <figcaption><span class="t-avatar" aria-hidden="true">HS</span><span><b>Harpreet Singh</b><small>Singh Traders, Ludhiana</small></span></figcaption>
+          <blockquote>E-way bills are generated together with the invoice. This has eliminated delays in dispatch and improved our turnaround time.</blockquote>
+          <figcaption><span class="t-avatar" aria-hidden="true"><img src="https://randomuser.me/api/portraits/men/54.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">HS</span><span class="t-who"><b>Harpreet Singh</b><small>Managing Partner</small><small>Singh Traders, Ludhiana</small></span></figcaption>
         </figure>
-        <!-- REPLACE: sample testimonial, use a real customer's quote, name and permission -->
+        <!-- REPLACE: sample testimonial and placeholder photo. Use a real customer's quote, name, photo and written permission -->
         <figure class="t-card">
-          <blockquote>Stock, expiry and billing in one place. My staff learned it in a single afternoon.</blockquote>
-          <figcaption><span class="t-avatar" aria-hidden="true">AK</span><span><b>Anita Kapoor</b><small>Kapoor Pharmacy, Jalandhar</small></span></figcaption>
+          <blockquote>Stock, expiry tracking and billing are managed in a single system. Our staff became proficient with it within a day.</blockquote>
+          <figcaption><span class="t-avatar" aria-hidden="true"><img src="https://randomuser.me/api/portraits/women/33.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">AK</span><span class="t-who"><b>Anita Kapoor</b><small>Owner</small><small>Kapoor Pharmacy, Jalandhar</small></span></figcaption>
         </figure>
-        <!-- REPLACE: sample testimonial, use a real customer's quote, name and permission -->
+        <!-- REPLACE: sample testimonial and placeholder photo. Use a real customer's quote, name, photo and written permission -->
         <figure class="t-card">
-          <blockquote>I check today's sales from my phone while I'm travelling. It feels like the shop is always with me.</blockquote>
-          <figcaption><span class="t-avatar" aria-hidden="true">MS</span><span><b>Mohammad Shafi</b><small>Shafi Hotel &amp; Restaurant, Srinagar</small></span></figcaption>
+          <blockquote>I review the day's sales from my phone while travelling, which gives me continuous oversight of the business.</blockquote>
+          <figcaption><span class="t-avatar" aria-hidden="true"><img src="https://randomuser.me/api/portraits/men/62.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">MS</span><span class="t-who"><b>Mohammad Shafi</b><small>Director</small><small>Shafi Hotel &amp; Restaurant, Srinagar</small></span></figcaption>
         </figure>
-        <!-- REPLACE: sample testimonial, use a real customer's quote, name and permission -->
+        <!-- REPLACE: sample testimonial and placeholder photo. Use a real customer's quote, name, photo and written permission -->
         <figure class="t-card">
-          <blockquote>Our fee collection and receipts used to take a week. Now parents get them the same day.</blockquote>
-          <figcaption><span class="t-avatar" aria-hidden="true">SG</span><span><b>Sunita Gupta</b><small>Gupta Public School, Pathankot</small></span></figcaption>
+          <blockquote>Fee collection and receipt generation, which earlier took a week, are now completed the same day.</blockquote>
+          <figcaption><span class="t-avatar" aria-hidden="true"><img src="https://randomuser.me/api/portraits/women/17.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">SG</span><span class="t-who"><b>Sunita Gupta</b><small>Principal</small><small>Gupta Public School, Pathankot</small></span></figcaption>
         </figure>
       </div>
+      <div class="t-dots"><button type="button" aria-label="Show testimonial 1"></button><button type="button" aria-label="Show testimonial 2"></button><button type="button" aria-label="Show testimonial 3"></button><button type="button" aria-label="Show testimonial 4"></button><button type="button" aria-label="Show testimonial 5"></button><button type="button" aria-label="Show testimonial 6"></button></div>
     </section>
 
     <section class="faq" id="faq" aria-labelledby="faqTitle">
@@ -443,5 +394,6 @@ require __DIR__ . '/includes/riya.php';
 
   <script src="js/main.js"></script>
   <script src="js/riya.js"></script>
+  <script src="js/bills.js" defer></script>
 </body>
 </html>

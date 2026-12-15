@@ -165,7 +165,7 @@
   // scroll reveal: sections fade/slide in as they enter the viewport
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var targets = document.querySelectorAll(
-      '.trust-stats, .feat-head > *, .ind-list li, .sw-cards li, .ind-cta, .bills-panel, .steps-list li, .feat-item, .app-head > h2, .app-head > p, .app-phone, .app-feats li, .testimonials .feat-head > *, .t-grid, .cta h2, .cta p, .cta-actions, .faq .feat-head > *, .faq-item, .faq-more'
+      '.trust-stats, .feat-head > *, .ind-list li, .sw-cards li, .ind-cta, .bills-panel, .steps-list li, .feat-item, .app-head > h2, .app-head > p, .app-phone, .app-feats li, .testimonials .feat-head > *, .t-track, .cta h2, .cta p, .cta-actions, .faq .feat-head > *, .faq-item, .faq-more'
     );
     document.documentElement.classList.add('reveal-on');
     var ro = new IntersectionObserver(function (entries) {
@@ -199,120 +199,65 @@
     });
   }
 
-  // app phone video: plays once when scrolled into view, then rests on the final frame
-  (function () {
-    var wrap = document.querySelector('.app-phone');
-    var v = wrap && wrap.querySelector('video');
-    if (!v || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    wrap.classList.add('vid-live');
-    v.addEventListener('playing', function () { wrap.classList.add('vid-on'); }, { once: true });
-    var io = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return;
-      io.disconnect();
-      var p = v.play();
-      if (p && p.catch) p.catch(function () { wrap.classList.remove('vid-live'); });   // autoplay blocked: show the poster
-    }, { threshold: 0.35 });
-    io.observe(v);
-  })();
-
-  // testimonials: spotlight carousel (centre card in focus, infinite loop, auto-rotates)
+  // testimonials slider: same behaviour as the bills slider (snap, centred card, dots, autoplay, mouse drag)
   (function () {
     var section = document.querySelector('.testimonials');
-    var track = section && section.querySelector('.t-grid');
-    var cards = track ? Array.prototype.slice.call(track.querySelectorAll('.t-card')) : [];
-    var n = cards.length;
-    if (n < 3) return;
+    var track = section && section.querySelector('.t-track');
+    if (!track) return;
+    var slides = track.querySelectorAll('.t-card');
+    var dots = section.querySelectorAll('.t-dots button');
+    if (slides.length < 2) return;
+    var current = 0, visible = false, held = false, timer;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function step() { return slides[1].offsetLeft - slides[0].offsetLeft; }
 
-    var DUR = 5500, active = 0, timer = null;
-    var hover = false, focused = false, inView = false;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function mark(i) {
+      current = i;
+      slides.forEach(function (s, n) { s.classList.toggle('on', n === i); });
+      dots.forEach(function (d, n) { d.setAttribute('aria-current', n === i); });
+    }
+    function go(i) { track.scrollTo({ left: i * step(), behavior: calm ? 'auto' : 'smooth' }); }
+    function play() {
+      clearInterval(timer);
+      if (visible && !held && !calm) timer = setInterval(function () { go((current + 1) % slides.length); }, 5000);
+    }
+    function hold(v) { held = v; play(); }
 
     section.classList.add('t-live');
-    section.style.setProperty('--dur', DUR + 'ms');
-    track.setAttribute('tabindex', '0');
-    track.setAttribute('role', 'group');
-    track.setAttribute('aria-roledescription', 'carousel');
-    track.setAttribute('aria-label', 'Customer testimonials');
-
-    var nav = document.createElement('div');
-    nav.className = 't-dots';
-    var dots = cards.map(function (c, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 't-dot';
-      b.setAttribute('aria-label', 'Show testimonial ' + (i + 1) + ' of ' + n);
-      b.addEventListener('click', function () { go(i); });
-      nav.appendChild(b);
-      return b;
-    });
-    track.insertAdjacentElement('afterend', nav);
-
-    function canPlay() { return inView && !hover && !focused && !reduce && !document.hidden; }
-
-    function schedule() {
-      clearTimeout(timer);
-      section.classList.remove('t-playing');
-      if (!canPlay()) return;
-      void section.offsetWidth;                 // restart the dot fill animation
-      section.classList.add('t-playing');
-      timer = setTimeout(function () { go(active + 1); }, DUR);
-    }
-
-    function render() {
-      cards.forEach(function (c, i) {
-        var d = i - active;
-        if (d > n / 2) d -= n;
-        if (d < -n / 2) d += n;
-        c.style.setProperty('--d', d);
-        var p = d === 0 ? 'c' : (Math.abs(d) === 1 ? 'n' : 'f');
-        c.setAttribute('data-pos', p);
-        c.setAttribute('aria-hidden', p === 'c' ? 'false' : 'true');
-      });
-      dots.forEach(function (b, i) {
-        b.classList.toggle('on', i === active);
-        if (i === active) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-      });
-      schedule();
-    }
-
-    function go(i) { active = (i % n + n) % n; render(); }
-
-    // click a faded side card to bring it to the centre
-    var moved = 0;
-    cards.forEach(function (c, i) {
-      c.addEventListener('click', function () {
-        if (moved < 10 && c.getAttribute('data-pos') === 'n') go(i);
-      });
-    });
-
-    // swipe / drag
-    var startX = null;
-    track.addEventListener('pointerdown', function (e) { startX = e.clientX; moved = 0; });
-    track.addEventListener('pointermove', function (e) { if (startX !== null) moved = Math.abs(e.clientX - startX); });
-    track.addEventListener('pointerup', function (e) {
-      if (startX === null) return;
-      var dx = e.clientX - startX;
-      startX = null;
-      if (Math.abs(dx) > 45) go(active + (dx < 0 ? 1 : -1));
-    });
-    track.addEventListener('pointercancel', function () { startX = null; });
-
+    track.addEventListener('scroll', function () {
+      var i = Math.round(track.scrollLeft / step());
+      if (i !== current && slides[i]) mark(i);
+    }, { passive: true });
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); play(); }); });
     track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { go(active + 1); e.preventDefault(); }
-      if (e.key === 'ArrowLeft') { go(active - 1); e.preventDefault(); }
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      go(Math.max(0, Math.min(slides.length - 1, current + (e.key === 'ArrowRight' ? 1 : -1))));
     });
 
-    // pause while hovering / keyboard-focused / off-screen / tab hidden
-    track.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; schedule(); } });
-    track.addEventListener('pointerleave', function () { hover = false; schedule(); });
-    section.addEventListener('focusin', function (e) { focused = e.target.matches(':focus-visible'); schedule(); });
-    section.addEventListener('focusout', function () { focused = false; schedule(); });
-    document.addEventListener('visibilitychange', schedule);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { inView = es[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(track);
+    // touch swipes natively; this adds drag for the mouse
+    var startX = null, startLeft = 0;
+    track.addEventListener('pointerdown', function (e) {
+      hold(true);
+      if (e.pointerType !== 'mouse') return;
+      startX = e.clientX; startLeft = track.scrollLeft; track.classList.add('drag');
+    });
+    window.addEventListener('pointermove', function (e) { if (startX !== null) track.scrollLeft = startLeft - (e.clientX - startX); });
+    function release(e) {
+      if (startX !== null) {
+        var moved = e.clientX - startX, from = Math.round(startLeft / step());
+        startX = null; track.classList.remove('drag');
+        go(Math.abs(moved) > 50 ? Math.max(0, Math.min(slides.length - 1, from + (moved < 0 ? 1 : -1))) : from);
+      }
+      if (held) hold(false);
     }
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    track.addEventListener('touchstart', function () { hold(true); }, { passive: true });
+    track.addEventListener('touchend', function () { hold(false); });
 
-    render();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; play(); }, { threshold: .4 }).observe(track);
+    mark(0);
   })();
 
   // mobile "More" sheet: the bottom nav's "More" tab stretches the nav's sheet upward.
