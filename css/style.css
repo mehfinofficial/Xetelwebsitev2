@@ -1188,6 +1188,26 @@ main::before { content: ""; position: absolute; inset: 0 0 auto 0; height: min(1
 @media (max-width: 460px) { .laptop-stage { --ls: .56; } }
 @media (max-width: 359px) { .laptop-stage { --ls: .48; } }
 
+/* ===== Hero: small Xetel app phone in front of the laptop (PHONES ONLY, up to 720px) =====
+   Sits at the laptop's lower LEFT, over the screen's left edge, beside the man.
+   Positioned from the laptop's centre and scaled with --ls, so it stays put on any phone width. */
+.hero-phone { display: none; }
+@media (max-width: 720px) {
+  .hero-phone {
+    display: block;
+    position: absolute;
+    left: calc(53% - 314px * var(--ls));    /* phone's left edge, measured from the laptop's centre (matches the -8% + 107px tweak at 406px wide) */
+    bottom: calc(1px * var(--ls));          /* stands on the keyboard edge */
+    z-index: 2;                             /* above .laptop (z-index 1) */
+    width: calc(110px * var(--ls));         /* about 62px wide at .56 (roughly 128px tall) */
+    aspect-ratio: 300 / 619;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 14px rgba(0, 40, 48, .28));
+  }
+  .hero-phone img { display: block; width: 100%; height: 100%; object-fit: contain; }
+}
+
+
 /* ===== Mobile hero: no button row. The header "Book a demo" shows once the hero has scrolled away (hero is the anchor) ===== */
 @media (max-width: 720px) {
   .hero .actions { display: none; }

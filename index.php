@@ -134,6 +134,9 @@
           </div>
           <div class="keyboard"></div>
         </div>
+        <div class="hero-phone" aria-hidden="true">
+          <img src="assets/images/hero/xetel-app-phone.png" width="300" height="619" alt="" loading="lazy" decoding="async">
+        </div>
       </div>
 
     </section>
